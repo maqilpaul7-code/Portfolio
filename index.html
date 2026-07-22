@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maqil Paul - Portfolio & Interactive OS Workspace</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icon Set -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#030712',
+                            card: '#0B0F19',
+                            blue: '#3B82F6',
+                            emerald: '#10B981',
+                            tahoeRed: '#FF5F56',
+                            tahoeYellow: '#FFBD2E',
+                            tahoeGreen: '#27C93F'
+                        }
+                    },
+                    fontFamily: {
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        caveat: ['Caveat', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom UI Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        /* macOS Glassmorphism styles */
+        .tahoe-glass {
+            backdrop-filter: blur(25px) saturate(200%);
+            -webkit-backdrop-filter: blur(25px) saturate(200%);
+            background-color: rgba(11, 15, 25, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Dock Icon Magnification Transition */
+        .dock-item {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .dock-item:hover {
+            transform: translateY(-8px) scale(1.15);
+        }
+
+        /* OS Minimization Animation */
+        @keyframes windowMinimize {
+            0% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0); }
+            100% { transform: scale(0.1) translateY(500px); opacity: 0; filter: blur(5px); }
+        }
+        .minimize-animation {
+            animation: windowMinimize 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-jakarta overflow-x-hidden antialiased">
+
+    <!-- ==========================================================================
+       SECTION 1: PORTFOLIO LANDING PAGE
+       ========================================================================== -->
+    <div id="agency-page" class="relative z-10 block">
+        <!-- Floating Header -->
+        <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/80 backdrop-blur-md border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <!-- Name Logo -->
+                <a href="#home" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-lg text-white tracking-wider">
+                        MP
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg text-white font-jakarta tracking-tight">MAQIL PAUL</span>
+                        <span class="text-[10px] block text-blue-400 font-bold tracking-widest mt-[-2px]">DEVELOPMENT</span>
+                    </div>
+                </a>
+
+                <!-- Standard Landing Page Nav -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-300">
+                    <a href="#services" class="hover:text-white transition">Services</a>
+                    <a href="#experience" class="hover:text-white transition">Virtual OS Workspace</a>
+                    <a href="#tech" class="hover:text-white transition">Skills</a>
+                    <a href="#contact" class="hover:text-white transition">Contact Me</a>
+                    <span class="text-slate-600">|</span>
+                    <!-- Connected Accounts -->
+                    <a href="https://github.com/maqilpaul7-code" target="_blank" class="hover:text-white transition text-slate-400" title="My GitHub">
+                        <i class="fa-brands fa-github text-lg"></i>
+                    </a>
+                    <a href="mailto:maqilpaul7@gmail.com" class="hover:text-white transition text-slate-400" title="Direct Email">
+                        <i class="fa-solid fa-envelope text-lg"></i>
+                    </a>
+                </nav>
+
+                <!-- Interactive Call to Action -->
+                <button onclick="launchOSEmulator()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-xs font-bold tracking-wide shadow-lg shadow-blue-500/10 transition flex items-center space-x-2">
+                    <i class="fa-solid fa-desktop"></i>
+                    <span>Launch OS Emulator</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="relative pt-40 pb-24 px-6 overflow-hidden">
+            <div class="max-w-7xl mx-auto text-center relative z-10">
+                <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-blue-500/20 bg-blue-500/10 text-xs font-bold text-blue-400 mb-6">
+                    <i class="fa-solid fa-code text-[10px]"></i>
+                    <span>PORTFOLIO BY MAQIL PAUL</span>
+                </span>
+                
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold font-jakarta text-white tracking-tight leading-[1.1] max-w-5xl mx-auto">
+                    Engineering Responsive <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 text-transparent bg-clip-text">Digital Experiences</span>
+                </h1>
+                
+                <p class="text-slate-400 text-sm sm:text-lg mt-6 max-w-3xl mx-auto leading-relaxed">
+                    Bespoke web applications developed with clean, maintainable logic. From dynamic frontend layouts to structured backend components, I focus on building interfaces that perform.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="launchOSEmulator()" class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold px-8 py-4 rounded-2xl shadow-xl shadow-indigo-600/20 transition flex items-center justify-center space-x-3">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Launch Virtual macOS Showcase</span>
+                    </button>
+                    <a href="mailto:maqilpaul7@gmail.com" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold px-8 py-4 rounded-2xl transition border border-slate-700 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Email Me Directly</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Vector Design Accents -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+        </section>
+
+        <!-- Portfolio Statistics Banner -->
+        <section class="border-y border-slate-800 bg-brand-card/30 py-12">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white">100%</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Responsive Mobile layouts</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white">99+</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">PageSpeed Optimization Scores</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Modern</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Design Paradigms & APIs</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white">Active</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">GitHub Version Tracking</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Development Capabilities</h2>
+                <p class="text-slate-400 text-sm mt-3">Providing end-to-end frontend and backend system structures.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="p-8 bg-brand-card rounded-3xl border border-slate-800 hover:border-slate-700 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Custom Web Application Development</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Structured Single Page Applications built with semantic HTML5, utility CSS frameworks, and lightweight client state management architectures.</p>
+                </div>
+                <!-- Service Card 2 -->
+                <div class="p-8 bg-brand-card rounded-3xl border border-slate-800 hover:border-slate-700 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">E-Commerce & Interactive Checkouts</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Dynamic shopping baskets, secure modal forms, and interface state systems ready to map directly to modern payment APIs.</p>
+                </div>
+                <!-- Service Card 3 -->
+                <div class="p-8 bg-brand-card rounded-3xl border border-slate-800 hover:border-slate-700 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-3">Scheduling & Interactive Booking</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Logical form management featuring live feedback validation trackers, date-time selection, and dynamic dashboard metrics.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OS Showcase Card Block -->
+        <section id="experience" class="py-24 px-6 bg-brand-card/50 border-y border-slate-800">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-xs font-bold text-blue-400 tracking-widest uppercase block mb-3">Interactive Workspace</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Explore Live Project Sandboxes Inside My Simulated OS</h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
+                        To demonstrate the responsiveness of complex web layouts, I built a custom **macOS Tahoe Virtual Desktop Environment** that executes directly in your browser.
+                    </p>
+                    <p class="text-slate-400 text-sm sm:text-base mt-3 leading-relaxed">
+                        Launch the emulator to run three fully functional sub-projects: a bakery checkout store, an academic mentoring scheduling program, and a donation fundraising dashboard.
+                    </p>
+                    <div class="mt-8">
+                        <button onclick="launchOSEmulator()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl text-xs transition flex items-center space-x-2">
+                            <span>Open Virtual macOS Workspace</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Interface Mockup -->
+                <div class="relative rounded-3xl overflow-hidden border border-slate-700 shadow-2xl cursor-pointer" onclick="launchOSEmulator()">
+                    <div class="bg-slate-800 px-4 py-2.5 flex items-center justify-between border-b border-slate-700">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-brand-tahoeRed block"></span>
+                            <span class="w-3 h-3 rounded-full bg-brand-tahoeYellow block"></span>
+                            <span class="w-3 h-3 rounded-full bg-brand-tahoeGreen block"></span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-mono tracking-wider font-bold">tahoe_desktop.app</span>
+                        <div class="w-12"></div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="OS Emulator Preview" class="w-full object-cover h-64 sm:h-80 opacity-90 hover:scale-105 duration-300">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center flex-col text-center">
+                        <div class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center text-white text-xl animate-pulse shadow-lg shadow-blue-600/30">
+                            <i class="fa-solid fa-desktop"></i>
+                        </div>
+                        <span class="text-xs font-bold text-white mt-4 tracking-wider uppercase bg-brand-dark px-3 py-1.5 rounded-lg border border-slate-700">Click to Enter Workspace</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section id="tech" class="py-24 px-6 max-w-7xl mx-auto text-center">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Technical Toolkit</h2>
+            <p class="text-slate-400 text-sm mt-2 max-w-xl mx-auto">I build my systems using reliable frameworks, modern standards, and highly efficient styling strategies.</p>
+
+            <div class="mt-12 flex flex-wrap justify-center gap-4 max-w-3xl mx-auto">
+                <span class="px-4 py-2 rounded-xl bg-brand-card border border-slate-800 text-xs font-semibold text-slate-300">HTML5 / Semantic Structures</span>
+                <span class="px-4 py-2 rounded-xl bg-brand-card border border-slate-800 text-xs font-semibold text-slate-300">Tailwind CSS (V3/V4)</span>
+                <span class="px-4 py-2 rounded-xl bg-brand-card border border-slate-800 text-xs font-semibold text-slate-300">JavaScript ES6+ APIs</span>
+                <span class="px-4 py-2 rounded-xl bg-brand-card border border-slate-800 text-xs font-semibold text-slate-300">Responsive Vector Graphics</span>
+                <span class="px-4 py-2 rounded-xl bg-brand-card border border-slate-800 text-xs font-semibold text-slate-300">Git & Version Control</span>
+                <span class="px-4 py-2 rounded-xl bg-brand-card border border-slate-800 text-xs font-semibold text-slate-300">Asynchronous Data Flows</span>
+                <span class="px-4 py-2 rounded-xl bg-brand-card border border-slate-800 text-xs font-semibold text-slate-300">Glassmorphic Styling UI</span>
+            </div>
+        </section>
+
+        <!-- Contact Me Block -->
+        <section id="contact" class="py-24 px-6 bg-brand-card/30 border-t border-slate-800">
+            <div class="max-w-xl mx-auto bg-brand-card p-8 sm:p-10 rounded-3xl border border-slate-800 shadow-2xl">
+                <h3 class="text-2xl font-bold text-white text-center">Contact Me</h3>
+                <p class="text-slate-400 text-xs text-center mt-2 mb-8">Reach out through my contact methods below or send an inquiry using this form.</p>
+
+                <!-- Direct Links Card -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <a href="mailto:maqilpaul7@gmail.com" class="p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-blue-500/50 transition flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] uppercase font-bold text-slate-500 tracking-wider">Email Me</span>
+                            <span class="text-xs text-white font-mono break-all">maqilpaul7@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="https://github.com/maqilpaul7-code" target="_blank" class="p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-purple-500/50 transition flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] uppercase font-bold text-slate-500 tracking-wider">My GitHub</span>
+                            <span class="text-xs text-white font-mono">maqilpaul7-code</span>
+                        </div>
+                    </a>
+                </div>
+
+                <form onsubmit="submitAgencyContact(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">My Name / Organization</label>
+                        <input type="text" id="age-name" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500" placeholder="E.g. Jane Doe">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Contact Email Address</label>
+                        <input type="email" id="age-email" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500" placeholder="E.g. jane@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Project Idea / Message</label>
+                        <textarea id="age-desc" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 h-20 resize-none" placeholder="Let's build something new together..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg text-xs transition">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Main Site Footer -->
+        <footer class="border-t border-slate-800 py-12 px-6 text-center text-slate-500 text-xs">
+            <!-- Connected Socials Footer Row -->
+            <div class="flex justify-center space-x-6 mb-6 text-slate-400">
+                <a href="https://github.com/maqilpaul7-code" target="_blank" class="hover:text-white transition text-lg" title="GitHub Profile">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="mailto:maqilpaul7@gmail.com" class="hover:text-white transition text-lg" title="Email Me">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+            </div>
+            <p>&copy; 2026 Maqil Paul. Designed and engineered as a custom mock browser environment.</p>
+        </footer>
+    </div>
+
+
+    <!-- ==========================================================================
+       SECTION 2: FULL-SCREEN INTERACTIVE MAC OS TAHOE SYSTEM EMULATOR
+       ========================================================================== -->
+    <div id="os-workspace" class="fixed inset-0 h-screen w-screen z-50 overflow-hidden select-none bg-cover bg-center hidden flex-col justify-between p-0" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=2560&q=80');">
+        
+        <!-- OS Navigation Menu Bar -->
+        <header class="flex h-11 w-full items-center justify-between px-5 text-sm backdrop-blur-md bg-black/25 border-b border-white/10 z-[9999]">
+            <div class="flex items-center space-x-5 font-semibold text-white/95">
+                <button class="hover:text-white cursor-default focus:outline-none animate-pulse" onclick="toggleOSMenu('os-apple-menu')">
+                    <i class="fa-brands fa-apple text-base"></i>
+                </button>
+                <span class="hover:text-white cursor-default text-xs font-extrabold uppercase tracking-wider"> Maqil OS</span>
+                <button onclick="toggleOSWindow('app-welcome')" class="hover:text-white cursor-default hidden sm:inline-block text-xs">About Me</button>
+                <button onclick="toggleOSWindow('app-showcase')" class="hover:text-white cursor-default hidden sm:inline-block text-xs">Projects</button>
+                <button onclick="exitOSEmulator()" class="text-rose-400 hover:text-rose-300 font-bold cursor-default text-xs flex items-center space-x-1">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Exit Desktop</span>
+                </button>
+            </div>
+
+            <div class="flex items-center space-x-5 text-white/90 font-medium">
+                <i class="fa-solid fa-wifi"></i>
+                <div class="flex items-center space-x-1">
+                    <i class="fa-solid fa-battery-full"></i>
+                    <span class="text-xs">100%</span>
+                </div>
+                <!-- Real-Time OS Clock -->
+                <div id="os-time" class="font-bold tracking-tight tabular-nums text-xs">
+                    Jul 22, 7:44 AM
+                </div>
+            </div>
+        </header>
+
+        <!-- OS Dropdown Apple Menu -->
+        <div id="os-apple-menu" class="absolute left-4 top-12 w-56 rounded-xl border border-white/10 bg-black/60 backdrop-blur-xl p-2 text-sm text-white/95 hidden z-[99999] shadow-2xl">
+            <div class="px-3 py-2 border-b border-white/10">
+                <p class="font-bold text-white text-xs">Maqil OS Core Desktop</p>
+                <p class="text-[10px] text-white/40">Tahoe Workspace Engine v1.1.2</p>
+            </div>
+            <button onclick="toggleOSWindow('app-welcome'); toggleOSMenu('os-apple-menu')" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-blue-600 hover:text-white mt-1 flex items-center justify-between text-xs">
+                <span>About This System</span>
+            </button>
+            <div class="my-1 border-t border-white/10"></div>
+            <p class="px-3 py-1 text-[9px] font-bold text-white/40 tracking-wider uppercase">Wallpaper Selection</p>
+            <button onclick="changeOSWallpaper('grad')" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-blue-600 hover:text-white text-xs">
+                <span>Tahoe Core Gradient</span>
+            </button>
+            <button onclick="changeOSWallpaper('midnight')" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-blue-600 hover:text-white text-xs">
+                <span>Midnight Fluid Flow</span>
+            </button>
+            <button onclick="changeOSWallpaper('aurora')" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-blue-600 hover:text-white text-xs">
+                <span>Vibrant Aurora Bloom</span>
+            </button>
+        </div>
+
+        <!-- OS Workspace Area (Desktop Grid) -->
+        <main class="relative flex-1 p-6 flex flex-col items-end space-y-6 select-none">
+            <!-- Desktop Application Icon: Showcase Core -->
+            <div class="flex flex-col items-center justify-center w-24 p-2 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/5 cursor-pointer text-center group transition" onclick="toggleOSWindow('app-showcase')">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 shadow-lg flex items-center justify-center text-white mb-2 transform group-hover:scale-105 duration-200">
+                    <i class="fa-solid fa-laptop-code text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">Portfolio Apps</span>
+            </div>
+
+            <!-- Desktop Application Icon: Terminal Shell -->
+            <div class="flex flex-col items-center justify-center w-24 p-2 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/5 cursor-pointer text-center group transition" onclick="toggleOSWindow('app-terminal')">
+                <div class="w-14 h-14 rounded-2xl bg-neutral-900 border border-white/10 shadow-lg flex items-center justify-center text-emerald-400 mb-2 transform group-hover:scale-105 duration-200">
+                    <i class="fa-solid fa-terminal text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">System Terminal</span>
+            </div>
+
+            <!-- Desktop Application Icon: Welcome File -->
+            <div class="flex flex-col items-center justify-center w-24 p-2 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/5 cursor-pointer text-center group transition" onclick="toggleOSWindow('app-welcome')">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-600 shadow-lg flex items-center justify-center text-white mb-2 transform group-hover:scale-105 duration-200">
+                    <i class="fa-solid fa-address-card text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">About Me</span>
+            </div>
+
+            <!-- Desktop Application Icon: GitHub -->
+            <a href="https://github.com/maqilpaul7-code" target="_blank" class="flex flex-col items-center justify-center w-24 p-2 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/5 cursor-pointer text-center group transition">
+                <div class="w-14 h-14 rounded-2xl bg-slate-900 border border-slate-700 shadow-lg flex items-center justify-center text-white mb-2 transform group-hover:scale-105 duration-200">
+                    <i class="fa-brands fa-github text-3xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">GitHub Profile</span>
+            </a>
+
+            <!-- Desktop Application Icon: Gmail -->
+            <a href="mailto:maqilpaul7@gmail.com" class="flex flex-col items-center justify-center w-24 p-2 rounded-xl border border-transparent hover:border-white/10 hover:bg-white/5 cursor-pointer text-center group transition">
+                <div class="w-14 h-14 rounded-2xl bg-red-600 border border-red-500 shadow-lg flex items-center justify-center text-white mb-2 transform group-hover:scale-105 duration-200">
+                    <i class="fa-solid fa-envelope text-2xl"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">Contact Email</span>
+            </a>
+        </main>
+
+
+        <!-- ==========================================================================
+           EMULATOR WINDOW 1: ABOUT ME WELCOME PANEL
+           ========================================================================== -->
+        <div id="app-welcome" class="absolute left-6 md:left-24 top-20 w-[92%] md:w-[600px] rounded-2xl tahoe-glass z-40 transition-transform select-text overflow-hidden hidden" style="box-shadow: 0 30px 70px rgba(0,0,0,0.65);">
+            <!-- Title Bar -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 cursor-default select-none">
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleOSWindow('app-welcome')" class="w-3 h-3 rounded-full bg-brand-tahoeRed flex items-center justify-center group"><span class="text-[8px] text-black hidden group-hover:inline">×</span></button>
+                    <button onclick="minimizeOSWindow('app-welcome')" class="w-3 h-3 rounded-full bg-brand-tahoeYellow flex items-center justify-center group"><span class="text-[8px] text-black hidden group-hover:inline">-</span></button>
+                    <button class="w-3 h-3 rounded-full bg-brand-tahoeGreen flex items-center justify-center group"><span class="text-[8px] text-black hidden group-hover:inline">+</span></button>
+                </div>
+                <span class="text-xs font-semibold text-white/80">System Biography</span>
+                <div class="w-12"></div>
+            </div>
+            <!-- Body -->
+            <div class="p-6 text-white/90 max-h-[65vh] overflow-y-auto">
+                <div class="flex flex-col sm:flex-row items-center gap-6">
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-600 flex items-center justify-center shadow-lg shrink-0">
+                        <i class="fa-solid fa-user-gear text-4xl text-white"></i>
+                    </div>
+                    <div class="text-center sm:text-left flex-1">
+                        <h2 class="text-xl font-bold font-jakarta text-white">Maqil Paul</h2>
+                        <p class="text-xs text-blue-300 mt-0.5">Custom Web Developer & Systems Engineer</p>
+                        <p class="text-xs text-white/70 mt-3 leading-relaxed">
+                            Hello. I focus on developing clean interfaces and efficient frontend frameworks. This project operates completely as a single file, demonstrating components compiled under custom modular constraints.
+                        </p>
+                        <!-- Developer Links -->
+                        <div class="mt-4 flex flex-wrap gap-2 justify-center sm:justify-start">
+                            <a href="https://github.com/maqilpaul7-code" target="_blank" class="px-3 py-1 rounded bg-white/5 border border-white/10 hover:bg-white/10 transition text-[11px] flex items-center space-x-1">
+                                <i class="fa-brands fa-github text-purple-400"></i>
+                                <span>GitHub Profile</span>
+                            </a>
+                            <a href="mailto:maqilpaul7@gmail.com" class="px-3 py-1 rounded bg-white/5 border border-white/10 hover:bg-white/10 transition text-[11px] flex items-center space-x-1">
+                                <i class="fa-solid fa-envelope text-blue-400"></i>
+                                <span>maqilpaul7@gmail.com</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                        <h3 class="text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-code text-blue-400"></i> Front-End Stack</h3>
+                        <p class="text-[11px] text-white/50 mt-1 leading-relaxed">Asynchronous data handling, interface states, and clean CSS layouts mapped to user interaction targets.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                        <h3 class="text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-cube text-emerald-400"></i> Code Modularity</h3>
+                        <p class="text-[11px] text-white/50 mt-1 leading-relaxed">Designed components are kept isolated and reusable to ease pipeline changes with minimal layout breakages.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ==========================================================================
+           EMULATOR WINDOW 2: PORTFOLIO APPLICATION (PROJECT CONTAINER)
+           ========================================================================== -->
+        <div id="app-showcase" class="absolute left-2 md:left-12 top-16 w-[96%] md:w-[1100px] h-[82vh] rounded-2xl tahoe-glass z-30 flex flex-col select-text overflow-hidden hidden" style="box-shadow: 0 40px 90px rgba(0,0,0,0.7);">
+            <!-- Title Bar -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 cursor-default select-none shrink-0 font-sans">
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleOSWindow('app-showcase')" class="w-3 h-3 rounded-full bg-brand-tahoeRed flex items-center justify-center group"><span class="text-[8px] text-black hidden group-hover:inline">×</span></button>
+                    <button onclick="minimizeOSWindow('app-showcase')" class="w-3 h-3 rounded-full bg-brand-tahoeYellow flex items-center justify-center group"><span class="text-[8px] text-black hidden group-hover:inline">-</span></button>
+                    <button class="w-3 h-3 rounded-full bg-brand-tahoeGreen flex items-center justify-center group"><span class="text-[8px] text-black hidden group-hover:inline">+</span></button>
+                </div>
+                <span class="text-xs font-semibold text-white/80">Project Showcase Hub</span>
+                <div class="w-12"></div>
+            </div>
+
+            <!-- Workspace: Navigation and View System -->
+            <div class="flex flex-1 overflow-hidden">
+                <!-- Desktop OS Sidebar -->
+                <aside class="w-52 border-r border-white/10 bg-black/25 p-4 flex flex-col justify-between hidden md:flex shrink-0">
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[9px] font-bold text-white/30 tracking-widest uppercase mb-2">My Sandbox Demos</p>
+                            <nav class="space-y-1">
+                                <button onclick="switchOSTab('tab-bakery')" id="os-btn-bakery" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2.5 bg-white/10 text-white transition">
+                                    <span>🧁</span>
+                                    <span>Sweet Crumb Bakery</span>
+                                </button>
+                                <button onclick="switchOSTab('tab-tuition')" id="os-btn-tuition" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2.5 text-white/60 hover:text-white hover:bg-white/5 transition">
+                                    <span>📚</span>
+                                    <span>Apex Tuition Hub</span>
+                                </button>
+                                <button onclick="switchOSTab('tab-donate')" id="os-btn-donate" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2.5 text-white/60 hover:text-white hover:bg-white/5 transition">
+                                    <span>❤️</span>
+                                    <span>GiveHope Charity</span>
+                                </button>
+                            </nav>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-white/5 rounded-xl border border-white/5 text-center">
+                        <p class="text-[9px] text-white/40 font-mono">Maqil Paul</p>
+                        <a href="mailto:maqilpaul7@gmail.com" class="text-[10px] font-extrabold text-blue-400 mt-0.5 block hover:underline">Inquire About My Work</a>
+                    </div>
+                </aside>
+
+                <!-- Mobile Switch Bar -->
+                <div class="md:hidden absolute top-12 left-0 right-0 bg-black/60 border-b border-white/10 flex items-center justify-around py-2 z-50 shrink-0">
+                    <button onclick="switchOSTab('tab-bakery')" id="os-m-bakery" class="px-2.5 py-1 rounded text-xs font-bold bg-white/20 text-white">🧁 Bakery</button>
+                    <button onclick="switchOSTab('tab-tuition')" id="os-m-tuition" class="px-2.5 py-1 rounded text-xs font-bold text-white/60">📚 Tuition</button>
+                    <button onclick="switchOSTab('tab-donate')" id="os-m-donate" class="px-2.5 py-1 rounded text-xs font-bold text-white/60">❤️ Charity</button>
+                </div>
+
+                <!-- Main Active View Container -->
+                <div class="flex-1 bg-neutral-900 overflow-y-auto relative pt-12 md:pt-0">
+                    
+                    <!-- DOCK APPLICATION 1: SWEET CRUMB BAKERY -->
+                    <div id="tab-bakery" class="os-demo-view">
+                        <!-- Navigation Header -->
+                        <header class="bg-amber-50/95 text-stone-800 py-3 px-6 sticky top-0 z-40 flex items-center justify-between border-b border-amber-100 font-jakarta">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl">🧁</span>
+                                <span class="font-extrabold text-base tracking-tight font-playfair text-amber-955">Sweet Crumb</span>
+                            </div>
+                            <button onclick="toggleBakeryCartPanel()" class="relative bg-amber-900 text-white px-4 py-1.5 rounded-full text-xs font-bold hover:bg-amber-950 transition flex items-center space-x-2">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                                <span>Bag</span>
+                                <span id="cart-lbl" class="bg-white text-amber-950 text-[10px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center">0</span>
+                            </button>
+                        </header>
+
+                        <!-- Hero Section -->
+                        <section class="bg-amber-50/60 py-12 px-6 text-center text-stone-800">
+                            <span class="text-amber-800 font-caveat text-3xl block mb-1">Authentic Sourdough Recipes</span>
+                            <h1 class="text-3xl md:text-4xl font-playfair font-black text-amber-950 leading-tight">Freshly Baked Artisanal Pastries Daily</h1>
+                            <p class="text-xs text-stone-600 mt-3 max-w-lg mx-auto leading-relaxed font-sans">
+                                Handcrafted daily using heritage starter cultures and organic locally produced butter. Taste the traditional baking standards.
+                            </p>
+                        </section>
+
+                        <!-- Menu Catalog Grid -->
+                        <section class="py-12 px-6 bg-white text-stone-800">
+                            <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
+                                <!-- Baker Card 1 -->
+                                <div class="border border-stone-100 rounded-2xl overflow-hidden shadow-sm">
+                                    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=400&q=80" alt="Croissant" class="w-full h-36 object-cover">
+                                    <div class="p-4">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <h3 class="font-bold text-sm text-stone-900">Butter Croissant</h3>
+                                            <span class="text-amber-800 font-bold text-xs font-jakarta">$4.50</span>
+                                        </div>
+                                        <p class="text-[10px] text-stone-500 leading-relaxed mb-3">Traditional French laminated crisp buttery folds.</p>
+                                        <button onclick="addBakeryItemToCart('Butter Croissant', 4.50)" class="w-full py-1.5 bg-amber-50 text-amber-955 text-[11px] font-bold rounded-lg hover:bg-amber-900 hover:text-white transition">Add to Bag</button>
+                                    </div>
+                                </div>
+                                <!-- Baker Card 2 -->
+                                <div class="border border-stone-100 rounded-2xl overflow-hidden shadow-sm">
+                                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80" alt="Sourdough" class="w-full h-36 object-cover">
+                                    <div class="p-4">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <h3 class="font-bold text-sm text-stone-900">Rustic Sourdough</h3>
+                                            <span class="text-amber-800 font-bold text-xs font-jakarta">$7.00</span>
+                                        </div>
+                                        <p class="text-[10px] text-stone-500 leading-relaxed mb-3">Airy sourdough crumb structure with deep sour crisp crust.</p>
+                                        <button onclick="addBakeryItemToCart('Rustic Sourdough', 7.00)" class="w-full py-1.5 bg-amber-50 text-amber-955 text-[11px] font-bold rounded-lg hover:bg-amber-900 hover:text-white transition">Add to Bag</button>
+                                    </div>
+                                </div>
+                                <!-- Baker Card 3 -->
+                                <div class="border border-stone-100 rounded-2xl overflow-hidden shadow-sm">
+                                    <img src="https://images.unsplash.com/photo-1557308536-ee37e2d11918?auto=format&fit=crop&w=400&q=80" alt="Cinnamon Bun" class="w-full h-36 object-cover">
+                                    <div class="p-4">
+                                        <div class="flex justify-between items-center mb-1">
+                                            <h3 class="font-bold text-sm text-stone-900">Glazed Cinnamon Roll</h3>
+                                            <span class="text-amber-800 font-bold text-xs font-jakarta">$5.50</span>
+                                        </div>
+                                        <p class="text-[10px] text-stone-500 leading-relaxed mb-3">Creamy glaze over spicy Indonesian cinnamon sugar filling.</p>
+                                        <button onclick="addBakeryItemToCart('Glazed Cinnamon Roll', 5.50)" class="w-full py-1.5 bg-amber-50 text-amber-955 text-[11px] font-bold rounded-lg hover:bg-amber-900 hover:text-white transition">Add to Bag</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Bakery Cart Sidebar Block -->
+                        <div id="bakery-cart-panel" class="absolute right-0 top-12 w-72 bg-stone-50 shadow-2xl rounded-l-2xl border-l border-y border-stone-200 text-stone-800 p-5 transform translate-x-full transition-transform duration-300 z-50">
+                            <div class="flex justify-between items-center mb-4">
+                                <h4 class="font-bold text-xs text-stone-900 font-jakarta">My Cart Items</h4>
+                                <button onclick="toggleBakeryCartPanel()" class="text-stone-400 hover:text-stone-700 text-base font-bold">&times;</button>
+                            </div>
+                            <div id="bakery-cart-list" class="space-y-3 max-h-[25vh] overflow-y-auto mb-4 text-[11px]">
+                                <p class="text-stone-400 text-center py-4">No treats added yet.</p>
+                            </div>
+                            <div class="border-t border-stone-200 pt-3 flex justify-between font-bold text-stone-900 text-xs mb-4">
+                                <span>Total Price:</span>
+                                <span id="bakery-cart-total">$0.00</span>
+                            </div>
+                            <button onclick="processBakeryCheckout()" class="w-full bg-amber-900 text-white text-xs font-bold py-2.5 rounded-lg hover:bg-amber-955 transition">Process Checkout</button>
+                        </div>
+                    </div>
+
+
+                    <!-- DOCK APPLICATION 2: APEX TUITION HUB -->
+                    <div id="tab-tuition" class="os-demo-view hidden bg-slate-900 text-slate-100">
+                        <!-- Header -->
+                        <header class="bg-slate-950/90 border-b border-slate-800 py-3 px-6 sticky top-0 z-40 flex items-center justify-between">
+                            <span class="font-extrabold text-base tracking-wider bg-gradient-to-r from-blue-400 to-indigo-400 text-transparent bg-clip-text">APEX PRIVATE ACADEMY</span>
+                            <span class="text-[10px] text-indigo-400 font-bold uppercase tracking-widest bg-indigo-500/10 px-2.5 py-1 rounded-full">STEM Mentors</span>
+                        </header>
+
+                        <!-- Hero Section -->
+                        <section class="py-12 px-6 text-center bg-slate-950/40">
+                            <h2 class="text-2xl md:text-3xl font-black font-jakarta text-white tracking-tight">University Sourced Exam Prep</h2>
+                            <p class="text-slate-400 text-xs mt-2 max-w-md mx-auto leading-relaxed">
+                                Professional tutoring tailored for college entrance exam targets. Master Chemistry, Mathematics, and Algorithms.
+                            </p>
+                        </section>
+
+                        <!-- Booking Widget -->
+                        <section class="py-8 px-6">
+                            <div class="max-w-md mx-auto bg-slate-950 border border-slate-800 p-6 rounded-2xl shadow-xl">
+                                <h3 class="text-sm font-bold text-white mb-4">Book Free Diagnostic Session</h3>
+                                <form id="tuition-form" onsubmit="processTuitionBooking(event)" class="space-y-3">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Student Name</label>
+                                        <input type="text" id="t-student" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Topic Group</label>
+                                            <select id="t-group" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
+                                                <option>Math Methods</option>
+                                                <option>Advanced Physics</option>
+                                                <option>Computer Science</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Schedule Date</label>
+                                            <input type="date" id="t-date" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 rounded-lg transition">Reserve Virtual Assessment Slot</button>
+                                </form>
+                            </div>
+                        </section>
+                    </div>
+
+
+                    <!-- DOCK APPLICATION 3: GIVEHOPE CHARITY -->
+                    <div id="tab-donate" class="os-demo-view hidden bg-neutral-50 text-neutral-800">
+                        <!-- Navigation Header -->
+                        <header class="bg-white border-b border-neutral-200 py-3 px-6 sticky top-0 z-40 flex items-center justify-between font-jakarta">
+                            <span class="font-bold text-base text-neutral-900 flex items-center gap-1">🌱 GiveHope Foundation</span>
+                        </header>
+
+                        <!-- Hero Impact Section -->
+                        <section class="bg-emerald-50/50 py-12 px-6 text-center">
+                            <span class="text-emerald-700 text-[10px] font-extrabold uppercase tracking-widest bg-emerald-100 px-2.5 py-0.5 rounded-full">Transparency Priority</span>
+                            <h2 class="text-2xl md:text-3xl font-black text-neutral-900 mt-2">Empower Local Action Chains</h2>
+                            <p class="text-xs text-neutral-500 mt-2 max-w-md mx-auto leading-relaxed">
+                                Directly funding clean hydration infrastructure and school provisions. Live project monitoring ensures proper resource distribution.
+                            </p>
+                        </section>
+
+                        <!-- Campaigns Tracking Panel -->
+                        <section class="py-8 px-6 bg-white max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Clean Water Campaign -->
+                            <div class="border border-neutral-100 p-4 rounded-xl bg-neutral-50/50">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">Water Wells</span>
+                                    <span class="text-[10px] text-neutral-400">Target: $40,000</span>
+                                </div>
+                                <h3 class="text-xs font-bold text-neutral-900 mb-1">Solar-Powered Filtration Wells</h3>
+                                <div class="w-full bg-neutral-200 h-2 rounded-full overflow-hidden mb-2 mt-3">
+                                    <div id="os-prog-water" class="bg-emerald-600 h-full rounded-full" style="width: 72%"></div>
+                                </div>
+                                <div class="flex justify-between text-[9px] font-bold text-neutral-500">
+                                    <span>72% Funded</span>
+                                    <span id="os-lbl-water">$28,800 Deposited</span>
+                                </div>
+                            </div>
+                            <!-- Education Campaign -->
+                            <div class="border border-neutral-100 p-4 rounded-xl bg-neutral-50/50">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-[10px] font-bold text-teal-800 bg-teal-100 px-2 py-0.5 rounded">Class Packs</span>
+                                    <span class="text-[10px] text-neutral-400">Target: $25,000</span>
+                                </div>
+                                <h3 class="text-xs font-bold text-neutral-900 mb-1">Rural Primary School Supplies</h3>
+                                <div class="w-full bg-neutral-200 h-2 rounded-full overflow-hidden mb-2 mt-3">
+                                    <div id="os-prog-edu" class="bg-teal-600 h-full rounded-full" style="width: 48%"></div>
+                                </div>
+                                <div class="flex justify-between text-[9px] font-bold text-neutral-500">
+                                    <span>48% Funded</span>
+                                    <span id="os-lbl-edu">$12,000 Deposited</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Instant Action Form -->
+                        <section class="py-8 px-6 bg-neutral-100 border-t border-neutral-200">
+                            <div class="max-w-sm mx-auto bg-white p-6 rounded-2xl border border-neutral-200 shadow-sm">
+                                <h4 class="text-xs font-bold text-center mb-4 text-neutral-900">Authorize Direct Contribution</h4>
+                                <div class="grid grid-cols-3 gap-2 mb-3">
+                                    <button onclick="setOSDonationValue(15)" class="py-1.5 border border-neutral-200 rounded text-xs font-bold hover:border-emerald-600 focus:bg-emerald-50 focus:border-emerald-600 transition">$15</button>
+                                    <button onclick="setOSDonationValue(35)" class="py-1.5 border border-neutral-200 rounded text-xs font-bold hover:border-emerald-600 focus:bg-emerald-50 focus:border-emerald-600 transition">$35</button>
+                                    <button onclick="setOSDonationValue(100)" class="py-1.5 border border-neutral-200 rounded text-xs font-bold hover:border-emerald-600 focus:bg-emerald-50 focus:border-emerald-600 transition">$100</button>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="block text-[9px] font-bold uppercase text-neutral-500 mb-1">Allocation Target</label>
+                                    <select id="os-donate-target" class="w-full bg-neutral-50 border border-neutral-200 rounded px-2.5 py-2 text-xs focus:outline-none">
+                                        <option value="water">Solar-Powered Filtration Wells</option>
+                                        <option value="edu">Rural Primary School Supplies</option>
+                                    </select>
+                                </div>
+                                <button onclick="triggerOSDonationSubmit()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded text-xs transition">Confirm Donation</button>
+                            </div>
+                        </section>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ==========================================================================
+           EMULATOR WINDOW 3: COMMAND-LINE SYSTEM TERMINAL
+           ========================================================================== -->
+        <div id="app-terminal" class="absolute left-6 md:left-32 top-36 w-[92%] md:w-[650px] rounded-2xl border border-white/10 bg-black/90 z-40 flex flex-col hidden" style="box-shadow: 0 35px 80px rgba(0,0,0,0.85);">
+            <!-- Title Bar -->
+            <div class="flex items-center justify-between px-4 py-2 border-b border-white/5 cursor-default select-none shrink-0 font-sans">
+                <div class="flex items-center space-x-2">
+                    <button onclick="toggleOSWindow('app-terminal')" class="w-3 h-3 rounded-full bg-brand-tahoeRed flex items-center justify-center group"><span class="text-[8px] text-black hidden group-hover:inline">×</span></button>
+                    <button onclick="minimizeOSWindow('app-terminal')" class="w-3 h-3 rounded-full bg-brand-tahoeYellow flex items-center justify-center group"><span class="text-[8px] text-black hidden group-hover:inline">-</span></button>
+                    <button class="w-3 h-3 rounded-full bg-brand-tahoeGreen flex items-center justify-center group"><span class="text-[8px] text-black hidden group-hover:inline">+</span></button>
+                </div>
+                <span class="text-xs font-mono text-slate-400">Terminal Shell (sh)</span>
+                <div class="w-12"></div>
+            </div>
+            <!-- Shell Workspace Area -->
+            <div class="p-4 font-mono text-xs text-slate-300 flex-1 overflow-y-auto h-64 flex flex-col justify-between select-text">
+                <div id="term-logs" class="space-y-1.5 overflow-y-auto max-h-[30vh]">
+                    <p class="text-emerald-400 font-bold">Maqil Paul Core Terminal Interface</p>
+                    <p class="text-slate-500 text-[10px]">Type <span class="text-white">"help"</span> to list standard system commands.</p>
+                </div>
+                <!-- Interactive Command Input -->
+                <div class="flex items-center mt-3 border-t border-white/5 pt-2">
+                    <span class="text-blue-400 font-bold mr-2">maqil_sh ~ $</span>
+                    <input type="text" id="term-cmd" class="bg-transparent text-white focus:outline-none flex-1 font-mono text-xs" autofocus autocomplete="off" onkeydown="handleTerminalSubmit(event)">
+                </div>
+            </div>
+        </div>
+
+
+        <!-- EMULATOR FLOOR FLOATING ICON DOCK -->
+        <footer class="w-full flex justify-center pb-4 pt-1 z-50">
+            <div class="px-3.5 py-3 rounded-[24px] border border-white/10 bg-black/40 backdrop-blur-2xl flex items-end space-x-3.5 shadow-2xl">
+                <!-- Welcome/About Icon -->
+                <button onclick="toggleOSWindow('app-welcome')" class="dock-item relative group flex flex-col items-center focus:outline-none">
+                    <span class="absolute -top-10 bg-black/80 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap transition">About Me</span>
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-600 flex items-center justify-center text-white text-lg shadow">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+                    <span class="w-1.5 h-1.5 bg-white/40 rounded-full mt-1.5"></span>
+                </button>
+
+                <!-- Core Apps Container Icon -->
+                <button onclick="toggleOSWindow('app-showcase')" class="dock-item relative group flex flex-col items-center focus:outline-none">
+                    <span class="absolute -top-10 bg-black/80 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap transition">App Portfolio</span>
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-white text-lg shadow">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <span class="w-1.5 h-1.5 bg-white rounded-full mt-1.5"></span>
+                </button>
+
+                <!-- Terminal Console Icon -->
+                <button onclick="toggleOSWindow('app-terminal')" class="dock-item relative group flex flex-col items-center focus:outline-none">
+                    <span class="absolute -top-10 bg-black/80 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap transition">Terminal</span>
+                    <div class="w-11 h-11 rounded-2xl bg-neutral-900 border border-white/10 flex items-center justify-center text-emerald-400 text-lg shadow">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+                    <span class="w-1.5 h-1.5 bg-white/40 rounded-full mt-1.5"></span>
+                </button>
+
+                <!-- Divider -->
+                <div class="h-9 w-[1px] bg-white/15 self-center"></div>
+
+                <!-- GitHub External Link Dock Icon -->
+                <a href="https://github.com/maqilpaul7-code" target="_blank" class="dock-item relative group flex flex-col items-center focus:outline-none">
+                    <span class="absolute -top-10 bg-black/80 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap transition">GitHub</span>
+                    <div class="w-11 h-11 rounded-2xl bg-slate-900 border border-white/10 flex items-center justify-center text-white text-lg shadow">
+                        <i class="fa-brands fa-github text-lg"></i>
+                    </div>
+                    <span class="w-1.5 h-1.5 bg-white/20 rounded-full mt-1.5"></span>
+                </a>
+
+                <!-- Email External Link Dock Icon -->
+                <a href="mailto:maqilpaul7@gmail.com" class="dock-item relative group flex flex-col items-center focus:outline-none">
+                    <span class="absolute -top-10 bg-black/80 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap transition">Contact Me</span>
+                    <div class="w-11 h-11 rounded-2xl bg-red-600 border border-white/10 flex items-center justify-center text-white text-lg shadow">
+                        <i class="fa-solid fa-envelope text-base"></i>
+                    </div>
+                    <span class="w-1.5 h-1.5 bg-white/20 rounded-full mt-1.5"></span>
+                </a>
+
+                <!-- Divider -->
+                <div class="h-9 w-[1px] bg-white/15 self-center"></div>
+
+                <!-- Theme Controller Switcher -->
+                <button onclick="exitOSEmulator()" class="dock-item relative group flex flex-col items-center focus:outline-none">
+                    <span class="absolute -top-10 bg-black/80 text-white text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap transition">Exit OS Mode</span>
+                    <div class="w-11 h-11 rounded-2xl bg-brand-tahoeRed flex items-center justify-center text-white text-lg shadow">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+                    <span class="w-1.5 h-1.5 bg-white/20 rounded-full mt-1.5"></span>
+                </button>
+            </div>
+        </footer>
+
+    </div>
+
+
+    <!-- ==========================================================================
+       SECTION 3: SYSTEM SCRIPTS & EVENT CONTROLLERS
+       ========================================================================== -->
+    <script>
+        /* ==========================================================================
+           MAIN TRANSITION CONTROLLER (WEBSITE <--> INTERACTIVE OS)
+           ========================================================================== */
+        function launchOSEmulator() {
+            // Hide standard landing page, switch visibility to full-screen emulator OS
+            document.getElementById('agency-page').classList.add('hidden');
+            const osContainer = document.getElementById('os-workspace');
+            osContainer.classList.remove('hidden');
+            osContainer.classList.add('flex');
+            
+            // Automatically showcase the core applications container on launch
+            toggleOSWindow('app-showcase');
+            
+            // Re-trigger Terminal input focus
+            setTimeout(() => {
+                const termInput = document.getElementById('term-cmd');
+                if (termInput) termInput.focus();
+            }, 100);
+        }
+
+        function exitOSEmulator() {
+            // Switch view visibility back to modern layout
+            document.getElementById('os-workspace').classList.add('hidden');
+            document.getElementById('os-workspace').classList.remove('flex');
+            document.getElementById('agency-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+        /* ==========================================================================
+           macOS ENGINE (WINDOW DEPTH FOCUS & MINIMIZATION)
+           ========================================================================== */
+        let osZIndexCount = 100;
+
+        function toggleOSWindow(windowId) {
+            const el = document.getElementById(windowId);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.classList.remove('minimize-animation');
+                bringWindowToFront(el);
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        function minimizeOSWindow(windowId) {
+            const el = document.getElementById(windowId);
+            el.classList.add('minimize-animation');
+            setTimeout(() => {
+                el.classList.add('hidden');
+            }, 300);
+        }
+
+        function bringWindowToFront(windowEl) {
+            osZIndexCount += 1;
+            windowEl.style.zIndex = osZIndexCount;
+        }
+
+        // Add mouse focus trigger click events to windows
+        const windowIDs = ['app-welcome', 'app-showcase', 'app-terminal'];
+        windowIDs.forEach(id => {
+            const targetEl = document.getElementById(id);
+            if(targetEl) {
+                targetEl.addEventListener('mousedown', function() {
+                    bringWindowToFront(targetEl);
+                });
+            }
+        });
+
+        // Top bar system clocks
+        function runSystemClock() {
+            const clockEl = document.getElementById('os-time');
+            if (clockEl) {
+                const options = { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true };
+                clockEl.innerText = new Date().toLocaleString('en-US', options);
+            }
+        }
+        setInterval(runSystemClock, 1000);
+        runSystemClock();
+
+        function toggleOSMenu(menuId) {
+            const el = document.getElementById(menuId);
+            el.classList.toggle('hidden');
+        }
+
+        function changeOSWallpaper(wallpaperKey) {
+            const workspace = document.getElementById('os-workspace');
+            const map = {
+                'grad': 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=2560&q=80',
+                'midnight': 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=2560&q=80',
+                'aurora': 'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=2560&q=80'
+            };
+            workspace.style.backgroundImage = `url('${map[wallpaperKey]}')`;
+            toggleOSMenu('os-apple-menu');
+        }
+
+        // Close desktop menus when clicking on general workspace area
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('os-apple-menu');
+            const trigger = document.querySelector('[onclick="toggleOSMenu(\'os-apple-menu\')"]');
+            if(menu && trigger && !menu.contains(e.target) && !trigger.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+
+        /* ==========================================================================
+           TAB SWITCH ENGINE inside Projects Window
+           ========================================================================== */
+        function switchOSTab(targetTabId) {
+            // Hide active view wrappers
+            const views = document.querySelectorAll('.os-demo-view');
+            views.forEach(v => v.classList.add('hidden'));
+
+            // Show current targeted view
+            document.getElementById(targetTabId).classList.remove('hidden');
+
+            // Reset tab highlights
+            const sidebarBtnIDs = ['os-btn-bakery', 'os-btn-tuition', 'os-btn-donate'];
+            sidebarBtnIDs.forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.className = "w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2.5 text-white/60 hover:text-white hover:bg-white/5 transition";
+            });
+
+            // Map keys
+            const keyMap = {
+                'tab-bakery': 'os-btn-bakery',
+                'tab-tuition': 'os-btn-tuition',
+                'tab-donate': 'os-btn-donate'
+            };
+            document.getElementById(keyMap[targetTabId]).className = "w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2.5 bg-white/10 text-white transition";
+
+            // Mobile switch layout highlight syncs
+            const mobBtns = ['os-m-bakery', 'os-m-tuition', 'os-m-donate'];
+            mobBtns.forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.className = "px-2.5 py-1 rounded text-xs font-bold text-white/60";
+            });
+            const mobMap = {
+                'tab-bakery': 'os-m-bakery',
+                'tab-tuition': 'os-m-tuition',
+                'tab-donate': 'os-m-donate'
+            };
+            document.getElementById(mobMap[targetTabId]).className = "px-2.5 py-1 rounded text-xs font-bold bg-white/20 text-white";
+        }
+
+
+        /* ==========================================================================
+           🧁 DEMO APPLICATION 1 DYNAMICS: BAKERY SHOPPING CART ENGINE
+           ========================================================================== */
+        let bakeryCartItems = [];
+
+        function toggleBakeryCartPanel() {
+            const panel = document.getElementById('bakery-cart-panel');
+            panel.classList.toggle('translate-x-full');
+        }
+
+        function addBakeryItemToCart(name, price) {
+            const matched = bakeryCartItems.find(i => i.name === name);
+            if (matched) {
+                matched.qty += 1;
+            } else {
+                bakeryCartItems.push({ name: name, price: price, qty: 1 });
+            }
+            refreshBakeryCartUI();
+        }
+
+        function refreshBakeryCartUI() {
+            const list = document.getElementById('bakery-cart-list');
+            const totalLbl = document.getElementById('bakery-cart-total');
+            const badge = document.getElementById('cart-lbl');
+
+            if (bakeryCartItems.length === 0) {
+                list.innerHTML = '<p class="text-stone-400 text-center py-4">No treats added yet.</p>';
+                totalLbl.innerText = "$0.00";
+                badge.innerText = 0;
+                return;
+            }
+
+            let total = 0;
+            let qtyTotal = 0;
+            list.innerHTML = "";
+
+            bakeryCartItems.forEach((item, idx) => {
+                const sub = item.price * item.qty;
+                total += sub;
+                qtyTotal += item.qty;
+
+                list.innerHTML += `
+                    <div class="flex justify-between items-center bg-stone-100 p-2 rounded-lg border border-stone-200">
+                        <div>
+                            <p class="font-bold text-stone-900 text-xs">${item.name}</p>
+                            <p class="text-stone-500 text-[11px]">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeBakeryQty(${idx}, -1)" class="w-4 h-4 bg-stone-200 hover:bg-stone-300 rounded font-bold flex items-center justify-center text-xs">-</button>
+                            <span class="font-bold text-stone-800 text-xs">${item.qty}</span>
+                            <button onclick="changeBakeryQty(${idx}, 1)" class="w-4 h-4 bg-stone-200 hover:bg-stone-300 rounded font-bold flex items-center justify-center text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            badge.innerText = qtyTotal;
+            totalLbl.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function changeBakeryQty(idx, offset) {
+            bakeryCartItems[idx].qty += offset;
+            if (bakeryCartItems[idx].qty <= 0) {
+                bakeryCartItems.splice(idx, 1);
+            }
+            refreshBakeryCartUI();
+        }
+
+        function processBakeryCheckout() {
+            if (bakeryCartItems.length === 0) {
+                alert("Bag is currently empty. Please select treats first.");
+                return;
+            }
+            alert("Checkout Successful! This checkout simulation demonstrates dynamic state calculation flows.");
+            bakeryCartItems = [];
+            refreshBakeryCartUI();
+            toggleBakeryCartPanel();
+        }
+
+
+        /* ==========================================================================
+           📚 DEMO APPLICATION 2 DYNAMICS: ACADEMY RESERVATION SYSTEM
+           ========================================================================== */
+        function processTuitionBooking(event) {
+            event.preventDefault();
+            const student = document.getElementById('t-student').value;
+            const group = document.getElementById('t-group').value;
+            const date = document.getElementById('t-date').value;
+
+            alert(`Assessment reserved! Assessing assessable parameters for ${student} under the ${group} program on ${date}.`);
+            document.getElementById('tuition-form').reset();
+        }
+
+
+        /* ==========================================================================
+           ❤️ DEMO APPLICATION 3 DYNAMICS: CHARITY TRACKING INFRASTRUCTURE
+           ========================================================================== */
+        let donorContributionAmount = 15;
+
+        function setOSDonationValue(val) {
+            donorContributionAmount = val;
+        }
+
+        function triggerOSDonationSubmit() {
+            const target = document.getElementById('os-donate-target').value;
+            alert(`Simulation Complete: Mock receipt of $${donorContributionAmount.toFixed(2)} recorded.`);
+
+            if(target === 'water') {
+                const current = parseFloat(document.getElementById('os-prog-water').style.width);
+                const next = Math.min(current + 4, 100);
+                document.getElementById('os-prog-water').style.width = `${next}%`;
+                document.getElementById('os-lbl-water').innerText = `$${Math.round(40000 * (next / 100))} Deposited`;
+            } else {
+                const current = parseFloat(document.getElementById('os-prog-edu').style.width);
+                const next = Math.min(current + 8, 100);
+                document.getElementById('os-prog-edu').style.width = `${next}%`;
+                document.getElementById('os-lbl-edu').innerText = `$${Math.round(25000 * (next / 100))} Deposited`;
+            }
+        }
+
+
+        /* ==========================================================================
+           💻 DEMO APPLICATION 4 DYNAMICS: INTERACTIVE SHELL COMMANDS TERMINAL
+           ========================================================================== */
+        function handleTerminalSubmit(event) {
+            if (event.key === 'Enter') {
+                const inputEl = document.getElementById('term-cmd');
+                const logBox = document.getElementById('term-logs');
+                const commandText = inputEl.value.trim().toLowerCase();
+
+                if (commandText === "") return;
+
+                // Echo the input command
+                logBox.innerHTML += `<p class="text-blue-400 mt-2">maqil_sh ~ $ <span class="text-white">${inputEl.value}</span></p>`;
+
+                // Command router logic
+                if (commandText === 'help') {
+                    logBox.innerHTML += `
+                        <p class="text-slate-400">Available commands:</p>
+                        <p class="text-yellow-400">  about     <span class="text-slate-500">- Learn about Maqil Paul</span></p>
+                        <p class="text-yellow-400">  projects  <span class="text-slate-500">- List integrated desktop demos</span></p>
+                        <p class="text-yellow-400">  contact   <span class="text-slate-500">- Output Maqil's direct email and links</span></p>
+                        <p class="text-yellow-400">  clear     <span class="text-slate-500">- Clear console history logs</span></p>
+                        <p class="text-yellow-400">  exit      <span class="text-slate-500">- Terminate OS Shell session</span></p>
+                    `;
+                } else if (commandText === 'about') {
+                    logBox.innerHTML += `
+                        <p class="text-slate-300 mt-1 leading-relaxed">
+                            I am Maqil Paul, a developer specializing in clean layouts and front-end system structure.
+                        </p>
+                    `;
+                } else if (commandText === 'projects') {
+                    logBox.innerHTML += `
+                        <p class="text-slate-300 mt-1">Integrated Applications:</p>
+                        <p class="text-slate-400">  1. 🧁 Sweet Crumb Bakery App (Dynamic Cart State)</p>
+                        <p class="text-slate-400">  2. 📚 Apex Private Tuition App (Assessor Scheduler Form)</p>
+                        <p class="text-slate-400">  3. ❤️ GiveHope Impact App (Progress Tracking Bars)</p>
+                    `;
+                } else if (commandText === 'contact') {
+                    logBox.innerHTML += `
+                        <p class="text-slate-300 mt-1">Direct contact protocols:</p>
+                        <p class="text-slate-400">  Email: <a href="mailto:maqilpaul7@gmail.com" class="text-blue-400 hover:underline">maqilpaul7@gmail.com</a></p>
+                        <p class="text-slate-400">  GitHub: <a href="https://github.com/maqilpaul7-code" target="_blank" class="text-blue-400 hover:underline">maqilpaul7-code</a></p>
+                    `;
+                } else if (commandText === 'clear') {
+                    logBox.innerHTML = "";
+                } else if (commandText === 'exit') {
+                    toggleOSWindow('app-terminal');
+                } else {
+                    logBox.innerHTML += `<p class="text-rose-400 font-bold">Unrecognized command: "${commandText}". Type "help" to view directory.</p>`;
+                }
+
+                // Auto Scroll logs
+                logBox.scrollTop = logBox.scrollHeight;
+                inputEl.value = "";
+            }
+        }
+
+
+        /* ==========================================================================
+           📬 MAIN FORM SUBMISSIONS CONTROLLERS
+           ========================================================================== */
+        function submitAgencyContact(event) {
+            event.preventDefault();
+            const name = document.getElementById('age-name').value;
+            const email = document.getElementById('age-email').value;
+            const desc = document.getElementById('age-desc').value;
+
+            alert(`Thank you, ${name}! Your request has been compiled. Feel free to follow up directly at maqilpaul7@gmail.com.`);
+            
+            // Optional: Auto open user's local mail client pre-filled
+            window.location.href = `mailto:maqilpaul7@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(desc)}%0A%0AContact: ${encodeURIComponent(email)}`;
+
+            document.getElementById('age-name').value = '';
+            document.getElementById('age-email').value = '';
+            document.getElementById('age-desc').value = '';
+        }
+    </script>
+</body>
+</html>
